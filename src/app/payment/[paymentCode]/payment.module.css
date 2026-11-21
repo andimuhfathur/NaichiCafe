@@ -1,0 +1,766 @@
+.page {
+    min-height: 100vh;
+    background: #fcf9f4;
+    color: #1c1c19;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    padding-bottom: 40px;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgb(252 249 244 / 92%);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 1px 8px rgb(0 0 0 / 4%);
+}
+
+.headerInner {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 12px 20px 14px;
+}
+
+.headerTop {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+}
+
+.backButton {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #1c1c19;
+    cursor: pointer;
+}
+
+.backButton:hover {
+    background: #f0ede9;
+}
+
+.backButton span {
+    font-size: 24px;
+}
+
+.headerTitle {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.headerTitle h1 {
+    margin: 0;
+    color: #14422d;
+    font-family: "Noto Serif", serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.headerTitle>span {
+    margin-top: 2px;
+    color: #695c57;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.profileIcon {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 50%;
+    background: #14422d;
+    color: white;
+}
+
+.profileIcon span {
+    font-size: 18px;
+}
+
+.progress {
+    display: flex;
+    gap: 5px;
+    margin-top: 13px;
+}
+
+.progress span {
+    height: 4px;
+    flex: 1;
+    border-radius: 20px;
+    background: #e5e2dd;
+}
+
+.progress .progressActive {
+    background: #2d5a43;
+}
+
+.content {
+    display: flex;
+    width: 100%;
+    max-width: 680px;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0 auto;
+    padding: 18px 16px 0;
+}
+
+.toast {
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: calc(100% - 32px);
+    padding: 11px 18px;
+    transform: translateX(-50%);
+    border-radius: 30px;
+    background: #31302d;
+    color: white;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+    font-size: 12px;
+    animation: toastIn 0.2s ease;
+}
+
+.toast span {
+    color: #a1d1b4;
+    font-size: 18px;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.timerCard {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 16px;
+    border-radius: 13px;
+    background: #f0ede9;
+}
+
+.timerTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.timerLabel {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #695c57;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.timerLabel span:first-child {
+    color: #7c4300;
+    font-size: 20px;
+}
+
+.timerTop>strong {
+    color: #7c4300;
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
+}
+
+.timerTop>.expiredTime {
+    color: #ba1a1a;
+}
+
+.timerTrack {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e5e2dd;
+}
+
+.timerProgress {
+    height: 100%;
+    border-radius: inherit;
+    background: #2d5a43;
+    transition: width 0.8s linear;
+}
+
+.timerCard>p {
+    margin: 0;
+    color: #695c57;
+    font-size: 11px;
+    text-align: right;
+}
+
+.amountCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 13px;
+    background: white;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 3%);
+}
+
+.sectionEyebrow {
+    color: #695c57;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.amount {
+    margin-top: 5px;
+    color: #14422d;
+    font-family: "Noto Serif", serif;
+    font-size: clamp(27px, 7vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.copyButton {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 13px;
+    border: 0;
+    border-radius: 30px;
+    background: #ebe8e3;
+    color: #1c1c19;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.copyButton span {
+    font-size: 17px;
+}
+
+.customerCard,
+.qrisCard,
+.reservationSummary {
+    position: relative;
+    overflow: hidden;
+    padding: 18px;
+    border: 1px solid rgb(192 201 193 / 35%);
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 3%);
+}
+
+.cardHeading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #ebe8e3;
+}
+
+.headingIcon,
+.helpIcon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 50%;
+    background: #bceecf;
+    color: #14422d;
+}
+
+.headingIcon span {
+    font-size: 20px;
+}
+
+.cardHeading h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.cardHeading p {
+    margin: 3px 0 0;
+    color: #695c57;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.customerFields {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 8px;
+}
+
+.field {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0ede9;
+    font-size: 12px;
+}
+
+.field:last-child {
+    border-bottom: 0;
+}
+
+.field span {
+    color: #695c57;
+}
+
+.field strong {
+    max-width: 65%;
+    overflow-wrap: anywhere;
+    text-align: right;
+    font-weight: 600;
+}
+
+.helperText {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 12px 0 0;
+    color: #695c57;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.helperText span {
+    flex-shrink: 0;
+    color: #14422d;
+    font-size: 16px;
+}
+
+.qrisCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 22px 18px 18px;
+}
+
+.qrisAccent {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #14422d, #a1d1b4, #14422d);
+}
+
+.qrisHeading {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f0ede9;
+}
+
+.qrisBrand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qrisBrand strong {
+    color: #ba1a1a;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+}
+
+.qrisBrand span {
+    padding: 4px 6px;
+    border-radius: 4px;
+    background: #f0ede9;
+    color: #695c57;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.secureBadge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 9px;
+    border-radius: 30px;
+    background: #f0ede9;
+    color: #14422d;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.secureBadge span {
+    font-size: 15px;
+}
+
+.merchantInfo {
+    margin: 18px 0 12px;
+    text-align: center;
+}
+
+.merchantInfo h2 {
+    margin: 0;
+    color: #1c1c19;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.merchantInfo p {
+    margin: 5px 0 0;
+    color: #695c57;
+    font-size: 11px;
+}
+
+.qrisPlaceholder {
+    display: flex;
+    width: 100%;
+    max-width: 300px;
+    flex-direction: column;
+    align-items: center;
+    padding: 22px 18px;
+    border: 1px dashed #c0c9c1;
+    border-radius: 13px;
+    background: #f6f3ee;
+    text-align: center;
+}
+
+.qrisGraphic {
+    display: grid;
+    width: 92px;
+    height: 92px;
+    place-items: center;
+    border-radius: 18px;
+    background: #14422d;
+    color: white;
+}
+
+.qrisGraphic span {
+    font-size: 54px;
+}
+
+.qrisPlaceholder h3 {
+    margin: 14px 0 5px;
+    color: #14422d;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.qrisPlaceholder p {
+    max-width: 240px;
+    margin: 0;
+    color: #695c57;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.paymentHint {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 15px;
+    color: #695c57;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.paymentHint span:first-child {
+    flex-shrink: 0;
+    color: #14422d;
+    font-size: 18px;
+}
+
+.payButton {
+    display: flex;
+    width: 100%;
+    min-height: 49px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 20px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 30px;
+    background: #14422d;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.payButton:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: #2d5a43;
+}
+
+.payButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.payButton>span {
+    font-size: 19px;
+}
+
+.midtransNote {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 13px 0 0;
+    color: #695c57;
+    font-size: 10px;
+}
+
+.midtransNote span {
+    font-size: 15px;
+}
+
+.spinner {
+    width: 17px;
+    height: 17px;
+    border: 2px solid rgb(255 255 255 / 35%);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+.statusActions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.checkButton {
+    display: flex;
+    min-height: 47px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 30px;
+    background: #2d5a43;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.checkButton:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.checkButton span {
+    font-size: 19px;
+}
+
+.spinning {
+    animation: spin 0.8s linear infinite;
+}
+
+.errorMessage {
+    margin: 0;
+    padding: 11px 13px;
+    border-radius: 9px;
+    background: #ffdad6;
+    color: #93000a;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.reservationSummary {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.summaryHeading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ebe8e3;
+}
+
+.summaryHeading span {
+    color: #14422d;
+    font-size: 20px;
+}
+
+.summaryHeading h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.summaryRow {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 11px;
+}
+
+.summaryRow span {
+    color: #695c57;
+}
+
+.summaryRow strong {
+    max-width: 65%;
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+
+.helpCard {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 12px;
+    background: #f0ede9;
+}
+
+.helpIcon {
+    width: 42px;
+    height: 42px;
+}
+
+.helpCard h3 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.helpCard p {
+    margin: 4px 0 0;
+    color: #695c57;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.footer {
+    padding: 20px 0 10px;
+    text-align: center;
+}
+
+.footer p {
+    margin: 0;
+    color: #14422d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+}
+
+.footer span {
+    display: block;
+    margin-top: 5px;
+    color: #695c57;
+    font-family: "Noto Serif", serif;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.loading {
+    padding: 100px 20px;
+    color: #695c57;
+    text-align: center;
+    font-size: 13px;
+}
+
+.errorPage {
+    display: flex;
+    min-height: 75vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+}
+
+.errorIcon {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    border-radius: 50%;
+    background: #ffdad6;
+    color: #ba1a1a;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.errorPage h1 {
+    margin: 18px 0 8px;
+    color: #14422d;
+    font-family: "Noto Serif", serif;
+    font-size: 23px;
+}
+
+.errorPage p {
+    color: #695c57;
+    font-size: 12px;
+}
+
+.errorPage button {
+    margin-top: 16px;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 30px;
+    background: #14422d;
+    color: white;
+    font-weight: 700;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (min-width: 700px) {
+    .content {
+        padding-top: 24px;
+    }
+
+    .headerInner {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+
+    .content {
+        gap: 17px;
+    }
+
+    .customerCard,
+    .qrisCard,
+    .reservationSummary {
+        padding: 22px;
+    }
+}

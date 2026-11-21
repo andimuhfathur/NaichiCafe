@@ -1,0 +1,860 @@
+.page {
+    min-height: 100vh;
+    padding-bottom: 40px;
+    background: #fcf9f4;
+    color: #1c1c19;
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgb(252 249 244 / 92%);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 1px 8px rgb(0 0 0 / 4%);
+}
+
+.headerInner {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 12px 20px 14px;
+}
+
+.headerTop {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+}
+
+.backButton {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #1c1c19;
+    cursor: pointer;
+}
+
+.backButton:hover {
+    background: #f0ede9;
+}
+
+.backButton span {
+    font-size: 24px;
+}
+
+.headerTitle {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.headerTitle h1 {
+    margin: 0;
+    color: #14422d;
+    font-family: "Noto Serif", serif;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.headerTitle>span {
+    margin-top: 2px;
+    color: #695c57;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.profileIcon {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 50%;
+    background: #14422d;
+    color: white;
+}
+
+.profileIcon span {
+    font-size: 18px;
+}
+
+.progress {
+    display: flex;
+    gap: 5px;
+    margin-top: 13px;
+}
+
+.progress span {
+    height: 4px;
+    flex: 1;
+    border-radius: 20px;
+    background: #e5e2dd;
+}
+
+.progress .progressActive {
+    background: #2d5a43;
+}
+
+.content {
+    display: flex;
+    width: 100%;
+    max-width: 680px;
+    flex-direction: column;
+    gap: 15px;
+    margin: 0 auto;
+    padding: 18px 16px 0;
+}
+
+.toast {
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: calc(100% - 32px);
+    padding: 11px 18px;
+    transform: translateX(-50%);
+    border-radius: 30px;
+    background: #31302d;
+    color: white;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+    font-size: 12px;
+    animation: toastIn 0.2s ease;
+}
+
+.toast span {
+    color: #a1d1b4;
+    font-size: 18px;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.contactNotice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    border-radius: 12px;
+    background: #eedcd5;
+    color: #6d605b;
+}
+
+.contactIcon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 50%;
+    background: #14422d;
+    color: white;
+}
+
+.contactIcon span {
+    font-size: 18px;
+}
+
+.contactText {
+    flex: 1;
+    min-width: 0;
+}
+
+.contactText>span {
+    color: #695c57;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.contactText p {
+    margin: 3px 0 0;
+    overflow-wrap: anywhere;
+    color: #504440;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.contactCheck {
+    color: #695c57;
+    font-size: 19px;
+}
+
+.heroCard {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 17px 17px;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 3px 14px rgb(0 0 0 / 4%);
+    text-align: center;
+}
+
+.heroGlow {
+    position: absolute;
+    top: -55px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgb(188 238 207 / 55%);
+    filter: blur(35px);
+    pointer-events: none;
+}
+
+.successAnimation {
+    position: relative;
+    display: grid;
+    width: 74px;
+    height: 74px;
+    place-items: center;
+    margin-bottom: 12px;
+}
+
+.successOuter {
+    display: grid;
+    width: 68px;
+    height: 68px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgb(161 209 180 / 35%);
+    animation: successPulse 2s ease-out infinite;
+}
+
+.successInner {
+    display: grid;
+    width: 45px;
+    height: 45px;
+    place-items: center;
+    border-radius: 50%;
+    background: #14422d;
+    color: white;
+    box-shadow: 0 4px 12px rgb(20 66 45 / 20%);
+}
+
+.successInner span {
+    font-size: 25px;
+}
+
+@keyframes successPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgb(161 209 180 / 40%);
+    }
+
+    70% {
+        box-shadow: 0 0 0 12px rgb(161 209 180 / 0%);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgb(161 209 180 / 0%);
+    }
+}
+
+.paidBadge,
+.pendingBadge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 30px;
+    background: rgb(188 238 207 / 55%);
+    color: #14422d;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.paidBadge span,
+.pendingBadge span {
+    font-size: 15px;
+}
+
+.pendingBadge {
+    background: #fff1d9;
+    color: #7c4300;
+}
+
+.heroCard h2 {
+    position: relative;
+    margin: 12px 0 5px;
+    color: #1c1c19;
+    font-family: "Noto Serif", serif;
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.heroCard>p {
+    position: relative;
+    max-width: 310px;
+    margin: 0;
+    color: #695c57;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.referenceBox {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 13px;
+    border-radius: 9px;
+    background: #f6f3ee;
+    text-align: left;
+}
+
+.referenceBox>div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.referenceBox span {
+    color: #695c57;
+    font-size: 9px;
+}
+
+.referenceBox strong {
+    overflow-wrap: anywhere;
+    color: #1c1c19;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.referenceTime {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.referenceTime strong {
+    max-width: 160px;
+}
+
+.ticketCard {
+    overflow: hidden;
+    border-radius: 13px;
+    background: white;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 7%);
+}
+
+.ticketHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    background: #14422d;
+    color: white;
+}
+
+.ticketTitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ticketTitle>span {
+    color: #bceecf;
+    font-size: 19px;
+}
+
+.ticketTitle h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.activeStatus,
+.waitStatus {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #2d5a43;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.activeStatus>span,
+.waitStatus>span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #bceecf;
+}
+
+.waitStatus {
+    background: #7c4300;
+}
+
+.waitStatus>span {
+    background: #ffb77a;
+}
+
+.ticketBody {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 17px;
+}
+
+.bookingCodeCard {
+    display: flex;
+    width: 100%;
+    max-width: 280px;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px;
+    border-radius: 12px;
+    background: #f6f3ee;
+    text-align: center;
+}
+
+.bookingCodeIcon {
+    display: grid;
+    width: 55px;
+    height: 55px;
+    place-items: center;
+    border-radius: 14px;
+    background: #14422d;
+    color: white;
+}
+
+.bookingCodeIcon span {
+    font-size: 30px;
+}
+
+.bookingCodeLabel {
+    margin-top: 13px;
+    color: #695c57;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.bookingCodeCard>strong {
+    margin-top: 5px;
+    color: #14422d;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    overflow-wrap: anywhere;
+}
+
+.bookingCodeCard button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 12px;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 30px;
+    background: #e5e2dd;
+    color: #14422d;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bookingCodeCard button span {
+    font-size: 15px;
+}
+
+.bookingCodeCard>p {
+    margin: 11px 0 0;
+    color: #695c57;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.ticketGrid {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 18px;
+    text-align: left;
+}
+
+.ticketInfo {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+    border-radius: 9px;
+    background: #f6f3ee;
+}
+
+.ticketInfo>span {
+    color: #695c57;
+    font-size: 9px;
+}
+
+.ticketInfo strong {
+    overflow-wrap: anywhere;
+    color: #1c1c19;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ticketInfo small {
+    color: #695c57;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.ticketWide {
+    grid-column: span 2;
+}
+
+.kitchenNotice {
+    display: flex;
+    width: 100%;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 9px;
+    background: rgb(255 220 194 / 55%);
+    color: #5b2f00;
+}
+
+.kitchenNotice>span {
+    flex-shrink: 0;
+    font-size: 21px;
+}
+
+.kitchenNotice strong {
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.kitchenNotice p {
+    margin: 4px 0 0;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.ticketTear {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 2px;
+}
+
+.ticketTear>span {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #fcf9f4;
+}
+
+.ticketTear>div {
+    flex: 1;
+    border-bottom: 1px dashed #c0c9c1;
+}
+
+.ticketFooter {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+}
+
+.cafeMark {
+    display: grid;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 12px;
+    background: #14422d;
+    color: #bceecf;
+}
+
+.cafeMark span {
+    font-size: 28px;
+}
+
+.ticketFooter>div:last-child {
+    min-width: 0;
+}
+
+.ticketFooter>div:last-child>span {
+    color: #14422d;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+}
+
+.ticketFooter h4 {
+    margin: 4px 0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ticketFooter p {
+    margin: 0;
+    color: #695c57;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.paymentSummary {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 13px;
+    background: white;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 3%);
+}
+
+.summaryTitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #ebe8e3;
+}
+
+.summaryTitle span {
+    color: #14422d;
+    font-size: 21px;
+}
+
+.summaryTitle h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.summaryRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.summaryRow>div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.summaryRow>div>span,
+.summaryMeta>span {
+    color: #695c57;
+    font-size: 9px;
+}
+
+.summaryRow strong {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.methodIcon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 9px;
+    background: #f0ede9;
+    color: #14422d;
+}
+
+.summaryTotal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px;
+    border-radius: 10px;
+    background: #f6f3ee;
+}
+
+.summaryTotal span {
+    color: #695c57;
+    font-size: 10px;
+}
+
+.summaryTotal strong {
+    color: #14422d;
+    font-family: "Noto Serif", serif;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.summaryMeta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 10px;
+}
+
+.summaryMeta strong {
+    color: #14422d;
+    font-size: 10px;
+}
+
+.pendingNotice {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 13px;
+    border-radius: 10px;
+    background: #fff1d9;
+    color: #7c4300;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.pendingNotice span {
+    flex-shrink: 0;
+    font-size: 18px;
+}
+
+.actionButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.homeButton {
+    min-height: 47px;
+    border: 0;
+    border-radius: 30px;
+    background: #14422d;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.homeButton:hover {
+    background: #2d5a43;
+}
+
+.footer {
+    padding: 18px 8px 10px;
+    text-align: center;
+}
+
+.footer p {
+    margin: 0;
+    color: #695c57;
+    font-family: "Noto Serif", serif;
+    font-size: 19px;
+    font-style: italic;
+}
+
+.footer span {
+    display: block;
+    margin-top: 5px;
+    color: #888078;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.loading {
+    padding: 100px 20px;
+    color: #695c57;
+    text-align: center;
+    font-size: 13px;
+}
+
+.errorPage {
+    display: flex;
+    min-height: 75vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+}
+
+.errorIcon {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    border-radius: 50%;
+    background: #ffdad6;
+    color: #ba1a1a;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.errorPage h1 {
+    margin: 18px 0 8px;
+    color: #14422d;
+    font-family: "Noto Serif", serif;
+    font-size: 23px;
+}
+
+.errorPage p {
+    color: #695c57;
+    font-size: 12px;
+}
+
+.errorPage button {
+    margin-top: 16px;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 30px;
+    background: #14422d;
+    color: white;
+    font-weight: 700;
+}
+
+@media (min-width: 700px) {
+
+    .headerInner,
+    .content {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+
+    .content {
+        padding-top: 24px;
+        gap: 18px;
+    }
+
+    .heroCard {
+        padding: 30px 25px 20px;
+    }
+
+    .ticketBody {
+        padding: 24px;
+    }
+}

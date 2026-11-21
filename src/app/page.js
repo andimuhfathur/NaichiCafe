@@ -1,69 +1,152 @@
-import Image from "next/image";
 
-export default function Home() {
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import {
+  FaArrowRight,
+  FaStore,
+  FaShoppingBag,
+  FaUtensils,
+  FaChair,
+  FaClipboardList,
+  FaQuestionCircle,
+  FaWhatsapp,
+  FaMapMarkerAlt,
+  FaQrcode,
+} from "react-icons/fa";
+
+
+export default function HomePage() {
+  const [activeTab, setActiveTab] = useState("Beranda");
+
+  const navigation = [
+    { name: "Beranda", icon: FaStore, href: "/" },
+    { name: "Menu", icon: FaUtensils, href: "/menu" },
+    { name: "Meja", icon: FaChair, href: "/booking" },
+    { name: "Pesanan", icon: FaClipboardList, href: "/orders" },
+    { name: "Bantuan", icon: FaQuestionCircle, href: "/help" },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <main className="customer-page">
+      <div className="page-content">
+
+        {/* HEADER */}
+        <header className="hero">
+          <div className="logo-container">
+            <img
+              src="/images/naichi-logo.png"
+              alt="Naichi Cafe Logo"
+              className="logo"
             />
-            Deploy Now
+          </div>
+
+          <h1>
+            Selamat Datang di
+            <br />
+            <span>Naichi Cafe & Resto</span>
+          </h1>
+        </header>
+
+        {/* MAIN ACTION */}
+        <section className="main-actions">
+
+          <Link href="/booking" className="action-card reservation">
+            <div className="action-icon">
+              <FaChair />
+            </div>
+
+            <span>Reservasi Meja</span>
+            <FaArrowRight className="arrow" />
+          </Link>
+
+          <Link href="/takeaway" className="action-card takeaway">
+            <div className="action-icon">
+              <FaShoppingBag />
+            </div>
+
+            <span>Take Away</span>
+            <FaArrowRight className="arrow" />
+          </Link>
+
+        </section>
+
+        {/* ACTIVE TABLE NOTIFICATION */}
+        <section className="active-table">
+          <div className="qr-icon">
+            <FaQrcode />
+          </div>
+
+          <div className="active-table-content">
+            <h3>Sudah berada di meja kafé?</h3>
+            <p>
+              Scan kode QR di meja Anda untuk memesan langsung
+              tanpa antre kasir.
+            </p>
+          </div>
+
+          <a href="/scan" className="scan-button">
+            Scan
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        </section>
+
+        {/* CAFE LOCATION */}
+        <section className="location-section">
+          <div className="location-heading">
+            <FaStore />
+            <span>Naichi Cafe</span>
+          </div>
+
+          <div className="map-container">
+            <iframe
+              title="Lokasi Naichi Cafe"
+              src="https://www.google.com/maps?q=Naichi%20Cafe%20Makassar&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+
+          <div className="location-footer">
+            <div className="contact-info">
+              <p>Buruh bantuan khusus / pertanyaan?</p>
+              <strong>0852-4222-2234</strong>
+            </div>
+
+            <Link
+              href="https://wa.me/6285242222234"
+              target="_blank"
+              rel="noreferrer"
+              className="whatsapp-button"
+            >
+              <FaWhatsapp />
+              WhatsApp
+            </Link>
+          </div>
+        </section>
+
+      </div>
+
+      {/* BOTTOM NAVIGATION */}
+      <nav className="bottom-navigation">
+        {navigation.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeTab === item.name;
+
+          return (
+            <Link
+              key={item.name}
+              href={item.href}
+              onClick={() => setActiveTab(item.name)}
+              className={`nav-item ${isActive ? "active" : ""}`}
+            >
+              <Icon />
+              <span>{item.name}</span>
+            </Link>
+          );
+        })}
+      </nav>
+    </main>
   );
 }
