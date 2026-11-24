@@ -1,0 +1,175 @@
+.sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    width: 245px;
+    height: 100vh;
+    flex-shrink: 0;
+    flex-direction: column;
+    padding: 25px 16px;
+    border-right: 1px solid #e8e8e1;
+    background: #fff;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 8px 30px;
+}
+
+.brandMark {
+    display: grid;
+    width: 39px;
+    height: 39px;
+    place-items: center;
+    border-radius: 11px;
+    background: #14422d;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.brand strong,
+.brand span {
+    display: block;
+}
+
+.brand strong {
+    color: #14422d;
+    font-size: 14px;
+    letter-spacing: 1.8px;
+}
+
+.brand span {
+    margin-top: 3px;
+    color: #89928b;
+    font-size: 10px;
+}
+
+.sectionLabel {
+    padding: 0 10px 11px;
+    color: #a0a9a1;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.link,
+.activeLink {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+
+.link {
+    color: #66736a;
+}
+
+.link:hover {
+    background: #f5f7f3;
+}
+
+.activeLink {
+    background: #eaf3eb;
+    color: #14422d;
+}
+
+.navIcon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 9px;
+    background: rgba(20, 66, 45, 0.07);
+    font-size: 17px;
+}
+
+.navText {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.navText strong {
+    font-size: 11px;
+}
+
+.navText small {
+    color: #8a958d;
+    font-size: 10px;
+}
+
+.activeDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2d8b51;
+}
+
+.sidebarFooter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding: 13px 9px;
+    border-top: 1px solid #edf0eb;
+    color: #778078;
+    font-size: 10px;
+}
+
+.statusDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2d9c58;
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 12px;
+        border-right: 0;
+        border-bottom: 1px solid #e8e8e1;
+    }
+
+    .brand {
+        padding: 0 5px 12px;
+    }
+
+    .sectionLabel,
+    .sidebarFooter {
+        display: none;
+    }
+
+    .navigation {
+        flex-direction: row;
+    }
+
+    .link,
+    .activeLink {
+        flex: 1;
+        padding: 8px;
+    }
+
+    .navIcon {
+        width: 29px;
+        height: 29px;
+    }
+}

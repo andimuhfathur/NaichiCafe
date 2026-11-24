@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import {  useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getPaymentStatus } from "../services/payment";
 import styles from "./payment-success.module.css";
@@ -46,6 +46,35 @@ export default function PaymentSuccessPage() {
     const [error, setError] = useState("");
     const [toast, setToast] = useState("");
 
+    // const loadStatus = useCallback(async () => {
+    //     if (!paymentCode) return;
+
+    //     try {
+    //         const response = await getPaymentStatus(paymentCode);
+
+    //         const paymentData = response?.data;
+
+    //         if (!paymentData?.payment || !paymentData?.booking) {
+    //             throw new Error("Data pembayaran tidak lengkap.");
+    //         }
+
+    //         setResult(paymentData);
+    //         setError("");
+
+    //         // Hentikan loading setelah data pertama berhasil diterima.
+    //         setLoading(false);
+
+    //     } catch (err) {
+    //         console.error("Gagal mengambil status pembayaran:", err);
+
+    //         setError(
+    //             err.message || "Gagal memeriksa status pembayaran."
+    //         );
+
+    //         setLoading(false);
+    //     }
+    // }, [paymentCode]);
+
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
 
@@ -65,12 +94,57 @@ export default function PaymentSuccessPage() {
     useEffect(() => {
         if (!paymentCode) return;
 
-        loadStatus();
+        let active = true;
+        let timeoutId = null;
 
-        const polling = window.setInterval(loadStatus, 5000);
+        async function poll() {
+            if (!active) return;
 
-        return () => window.clearInterval(polling);
-    }, [paymentCode, loadStatus]);
+            try {
+                const response = await getPaymentStatus(paymentCode);
+                const paymentData = response?.data;
+
+                if (!paymentData?.payment || !paymentData?.booking) {
+                    throw new Error("Data pembayaran tidak lengkap.");
+                }
+
+                if (!active) return;
+
+                setResult(paymentData);
+                setError("");
+                setLoading(false);
+
+                if (paymentData.payment.status === "paid") {
+                    return;
+                }
+
+                if (["expired", "failed", "cancelled"].includes(paymentData.payment.status)) {
+                    return;
+                }
+
+            } catch (err) {
+                if (!active) return;
+
+                console.error("Gagal mengambil status pembayaran:", err);
+                setError(err.message || "Gagal memeriksa status pembayaran.");
+                setLoading(false);
+            }
+
+            if (active) {
+                timeoutId = window.setTimeout(poll, 5000);
+            }
+        }
+
+        poll();
+
+        return () => {
+            active = false;
+
+            if (timeoutId) {
+                window.clearTimeout(timeoutId);
+            }
+        };
+    }, [paymentCode]);
 
     useEffect(() => {
         if (!toast) return;

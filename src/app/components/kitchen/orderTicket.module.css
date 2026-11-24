@@ -1,0 +1,60 @@
+.ticket {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid #e6e9e2;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(20, 66, 45, 0.04);
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.orderCode {
+    color: #78847b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tableCode {
+    margin: 5px 0 0;
+    color: #14422d;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.time {
+    color: #66736a;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.orderNotes {
+    margin: 0;
+    color: #747d75;
+    font-size: 12px;
+}
+
+.items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 11px;
+    border-top: 1px solid #edf0eb;
+    color: #778078;
+    font-size: 11px;
+    font-weight: 600;
+}

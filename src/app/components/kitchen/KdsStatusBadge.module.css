@@ -1,0 +1,40 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.received {
+  color: #9a5b13;
+  background: #fff0d6;
+}
+
+.preparing {
+  color: #245b9b;
+  background: #e4efff;
+}
+
+.ready {
+  color: #176b3a;
+  background: #dff5e6;
+}
+
+.served {
+  color: #52615a;
+  background: #e9eeeb;
+}
+
+.cancelled {
+  color: #a33131;
+  background: #ffe4e4;
+}
+
+.default {
+  color: #555;
+  background: #eee;
+}

@@ -3,7 +3,9 @@ const API_URL = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
 
 export async function apiRequest(endpoint, options = {}) {
     if (!API_URL) {
-        throw new Error("NEXT_PUBLIC_LARAVEL_API_URL belum dikonfigurasi.");
+        throw new Error(
+            "NEXT_PUBLIC_LARAVEL_API_URL belum dikonfigurasi."
+        );
     }
 
     const startedAt = performance.now();
@@ -14,7 +16,7 @@ export async function apiRequest(endpoint, options = {}) {
             ...options,
             headers: {
                 Accept: "application/json",
-                "Content-Type": "application/json",
+                ...(options.body ? { "Content-Type": "application/json" } : {}),
                 ...options.headers,
             },
             cache: "no-store",
@@ -35,11 +37,18 @@ export async function apiRequest(endpoint, options = {}) {
                     .filter((message) => typeof message === "string")
                 : [];
 
-            throw new Error(
+            const error = new Error(
                 validationErrors[0] ||
                 result.message ||
                 `Terjadi kesalahan (${response.status})`
             );
+
+            error.status = response.status;
+            error.code = result.code || null;
+            error.errors = result.errors || null;
+            error.data = result.data || null;
+
+            throw error;
         }
 
         return result;
@@ -47,11 +56,24 @@ export async function apiRequest(endpoint, options = {}) {
     } catch (error) {
         const duration = performance.now() - startedAt;
 
-        console.error(
-            `[API ERROR] ${method} ${endpoint}: ${duration.toFixed(0)} ms`,
-            error
-        );
+        // TABLE_BOOKED adalah respons bisnis yang memang diharapkan.
+        // Jangan catat sebagai API ERROR.
+        if (
+            error.status === 409 &&
+            error.code === "TABLE_BOOKED"
+        ) {
+            console.info(
+                `[API] ${method} ${endpoint}: ${duration.toFixed(0)} ms - TABLE_BOOKED`
+            );
+        } else {
+            console.error(
+                `[API ERROR] ${method} ${endpoint}: ${duration.toFixed(0)} ms`,
+                error
+            );
+        }
 
         throw error;
     }
+
+
 }

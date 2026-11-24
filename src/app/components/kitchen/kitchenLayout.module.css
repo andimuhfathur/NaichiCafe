@@ -1,0 +1,29 @@
+.layout {
+    display: flex;
+    min-height: 100vh;
+    background: #fcf9f4;
+}
+
+.mainArea {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+}
+
+.content {
+    width: 100%;
+    max-width: 1700px;
+    margin: 0 auto;
+    padding: 25px;
+}
+
+@media (max-width: 800px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .content {
+        padding: 15px;
+    }
+}

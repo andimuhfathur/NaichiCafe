@@ -1,0 +1,77 @@
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 13px;
+    border: 1px solid #e8e8e1;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.filterButton,
+.activeFilter {
+    padding: 9px 13px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.filterButton {
+    background: #f2f4f0;
+    color: #68746b;
+}
+
+.activeFilter {
+    background: #14422d;
+    color: #fff;
+}
+
+.searchArea {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.searchArea input {
+    width: min(270px, 100%);
+    padding: 10px 12px;
+    border: 1px solid #e3e8e2;
+    border-radius: 8px;
+    outline: none;
+    color: #26362d;
+    font-size: 12px;
+}
+
+.searchArea input:focus {
+    border-color: #14422d;
+}
+
+.syncTime {
+    color: #89928b;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+
+    .toolbar,
+    .searchArea {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .searchArea input {
+        width: 100%;
+    }
+}

@@ -1,0 +1,116 @@
+.panel {
+    padding: 18px;
+    border: 1px solid #e8e8e1;
+    border-radius: 13px;
+    background: #fff;
+}
+
+.panelHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.panelHeader h2 {
+    margin: 0;
+    color: #14422d;
+    font-size: 16px;
+}
+
+.panelHeader p {
+    margin: 5px 0 0;
+    color: #778078;
+    font-size: 11px;
+}
+
+.panelHeader>span {
+    color: #778078;
+    font-size: 11px;
+}
+
+.menuList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.menuItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #edf0eb;
+    border-radius: 9px;
+}
+
+.menuInfo {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menuInfo strong {
+    overflow: hidden;
+    color: #26362d;
+    font-size: 12px;
+    text-overflow: ellipsis;
+}
+
+.menuInfo span {
+    color: #778078;
+    font-size: 10px;
+}
+
+.disableButton,
+.enableButton {
+    flex-shrink: 0;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.disableButton {
+    background: #fff0e5;
+    color: #a35a20;
+}
+
+.enableButton {
+    background: #e4f4e8;
+    color: #176b3a;
+}
+
+.disableButton:disabled,
+.enableButton:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.error {
+    margin-bottom: 12px;
+    color: #a33131;
+    font-size: 12px;
+}
+
+.empty {
+    padding: 25px;
+    color: #778078;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .menuList {
+        grid-template-columns: 1fr;
+    }
+
+    .menuItem {
+        align-items: flex-start;
+    }
+}
