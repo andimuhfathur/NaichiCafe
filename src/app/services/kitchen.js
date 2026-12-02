@@ -1,11 +1,14 @@
-
 import { getAuthSession } from "./authService";
 
-const API_URL = (
-    process.env.NEXT_PUBLIC_LARAVEL_API_URL || "http://127.0.0.1:8000"
-).replace(/\/+$/, "");
+const API_URL = process.env.NEXT_PUBLIC_LARAVEL_API_URL?.replace(/\/+$/, "");
 
 async function apiRequest(endpoint, options = {}) {
+ if (!API_URL) {
+        throw new Error(
+            "NEXT_PUBLIC_LARAVEL_API_URL belum dikonfigurasi."
+        );
+    }
+
     const session = getAuthSession();
 
     if (!session?.token) {
