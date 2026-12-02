@@ -1,0 +1,16 @@
+.settlementInfo {
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    border-radius: 12px;
+    background: white;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.settlementInfo>strong {
+    margin-bottom: 2px;
+    color: var(--primary);
+    font-size: 12px;
+}

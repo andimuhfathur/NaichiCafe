@@ -1,0 +1,564 @@
+/* =========================================================
+   TABLE SELECTION
+========================================================= */
+
+.tableSelection {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: #26352b;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.mapSectionHeading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.mapSectionHeading h2 {
+    margin: 5px 0;
+    color: #193d2b;
+    font-family: inherit;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+}
+
+.mapSectionHeading p {
+    margin: 0;
+    color: #788078;
+    font-size: 14px;
+}
+
+.mapEyebrow {
+    color: #9a805d;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.mapBadge {
+    padding: 8px 12px;
+    border: 1px solid #e4e8df;
+    border-radius: 30px;
+    background: #f7f8f4;
+    color: #61735f;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   NAVIGASI LANTAI
+========================================================= */
+
+.floorTabs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.floorTab {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e4e7df;
+    border-radius: 14px;
+    background: #fff;
+    color: #68766a;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.floorTab:hover {
+    border-color: #78917a;
+    transform: translateY(-2px);
+}
+
+.floorTabActive {
+    border-color: #174b32;
+    background: #174b32;
+    color: #fff;
+}
+
+.floorTabInfo {
+    position: absolute;
+    right: -5px;
+    top: -6px;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    border: 2px solid #fff;
+    border-radius: 20px;
+    background: #c9a66b;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   FILTER AREA
+========================================================= */
+
+.areaTabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.areaTab {
+    padding: 9px 14px;
+    border: 1px solid #e5e8e0;
+    border-radius: 30px;
+    background: #fff;
+    color: #6b756c;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.areaTab:hover {
+    border-color: #78917a;
+    color: #174b32;
+}
+
+.areaTabActive {
+    border-color: #174b32;
+    background: #eaf0e9;
+    color: #174b32;
+}
+
+/* =========================================================
+   RINGKASAN
+========================================================= */
+
+.mapSummary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.mapSummary>div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px 16px;
+    border: 1px solid #e9e9e2;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.mapSummaryLabel {
+    color: #899087;
+    font-size: 11px;
+}
+
+.mapSummary strong {
+    color: #254c34;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   KARTU DENAH
+========================================================= */
+
+.mapCard {
+    overflow: hidden;
+    border: 1px solid #e6e5dc;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 30px rgba(38, 53, 43, 0.045);
+}
+
+.mapHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid #eeeee8;
+}
+
+.mapHeader h3 {
+    margin: 0;
+    color: #24432f;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.mapHeader p {
+    margin: 5px 0 0;
+    color: #899087;
+    font-size: 12px;
+}
+
+/* =========================================================
+   VIEWPORT
+========================================================= */
+
+.mapViewport {
+    width: 100%;
+    overflow: hidden;
+    padding: 16px;
+    background: #f4f1e9;
+}
+
+/*
+ * Bidang denah selalu mengikuti rasio 600:760.
+ * Ketiga layer wajib menggunakan bidang yang sama.
+ */
+
+.mapCanvas {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    aspect-ratio: 600 / 760;
+    margin: 0 auto;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(63, 68, 56, 0.12);
+    border-radius: 5px;
+    background: #eeeae0;
+    box-shadow: 0 8px 24px rgba(35, 42, 33, 0.12);
+}
+
+/* =========================================================
+   LAYER 1: ARSITEKTUR DASAR
+========================================================= */
+
+.mapBaseLayer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* =========================================================
+   LAYER 2: SVG INTERAKSI
+========================================================= */
+
+.mapInteractionLayer {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+
+    /*
+     * SVG tidak menangkap klik secara default.
+     * Hanya elemen meja yang mengaktifkan pointer-events.
+     */
+    pointer-events: none;
+}
+
+.interactiveTable {
+    cursor: pointer;
+    outline: none;
+    pointer-events: all;
+}
+
+/*
+ * Area klik transparan.
+ * Tidak menggambar bentuk meja baru.
+ */
+
+.tableHitbox {
+    fill: rgba(255, 255, 255, 0);
+    stroke: rgba(255, 255, 255, 0);
+    stroke-width: 1.5;
+    pointer-events: all;
+    transition:
+        fill 0.18s ease,
+        stroke 0.18s ease;
+}
+
+/* Hover */
+
+.interactiveTable:hover .tableHitbox,
+.interactiveTable:focus-visible .tableHitbox {
+    fill: rgba(41, 107, 68, 0.13);
+    stroke: #2c774b;
+    stroke-width: 2;
+}
+
+/* Dipilih */
+
+.tableSelectedOutline {
+    fill: rgba(35, 105, 62, 0.25);
+    stroke: #155c32;
+    stroke-width: 3;
+    stroke-dasharray: 5 2;
+    pointer-events: none;
+}
+
+/* Tidak tersedia */
+
+.tableDisabledOverlay {
+    fill: rgba(100, 100, 100, 0.36);
+    stroke: rgba(80, 80, 80, 0.8);
+    stroke-width: 2;
+    pointer-events: none;
+}
+
+.interactiveTableDisabled {
+    cursor: not-allowed;
+}
+
+/* Label kode meja */
+
+.tableCodeLabel {
+    fill: #fff;
+    stroke: rgba(25, 48, 32, 0.75);
+    stroke-width: 2.5px;
+    paint-order: stroke;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Check */
+
+.tableCheck circle {
+    fill: #176b3c;
+    stroke: #fff;
+    stroke-width: 1.5;
+}
+
+.tableCheck path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================================================
+   LAYER 3: FURNITUR REFERENSI
+========================================================= */
+
+.mapFurnitureLayer {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+
+    /*
+     * WAJIB none.
+     * Klik akan diteruskan ke SVG di bawahnya.
+     */
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* =========================================================
+   LEGENDA
+========================================================= */
+
+.mapLegend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 20px;
+    border-top: 1px solid #eeeee8;
+}
+
+.mapLegend>div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #747d72;
+    font-size: 11px;
+}
+
+.legendAvailable,
+.legendSelected,
+.legendDisabled {
+    width: 12px;
+    height: 12px;
+    display: inline-block;
+    border-radius: 4px;
+}
+
+.legendAvailable {
+    border: 1px solid #2d8650;
+    background: rgba(45, 134, 80, 0.15);
+}
+
+.legendSelected {
+    border: 2px solid #155c32;
+    background: rgba(35, 105, 62, 0.4);
+}
+
+.legendDisabled {
+    border: 1px solid #777;
+    background: rgba(100, 100, 100, 0.4);
+}
+
+/* =========================================================
+   FOOTER DAN PERINGATAN
+========================================================= */
+
+.mapFooter {
+    padding: 0 20px 18px;
+}
+
+.mapFooter p {
+    margin: 0;
+    color: #92988f;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.coordinateWarning {
+    margin: 14px 18px 0;
+    padding: 12px 14px;
+    border: 1px solid #ead8a9;
+    border-radius: 10px;
+    background: #fff9e9;
+    color: #80662d;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   LOADING, ERROR, EMPTY
+========================================================= */
+
+.mapLoading,
+.mapError,
+.mapEmpty {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    border: 1px solid #e9e9e2;
+    border-radius: 16px;
+    background: #fff;
+    color: #788078;
+    text-align: center;
+}
+
+.mapLoading p,
+.mapError p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.mapLoadingSpinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid #e6eae2;
+    border-top-color: #245b39;
+    border-radius: 50%;
+    animation: mapSpin 0.8s linear infinite;
+}
+
+@keyframes mapSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.mapRetryButton {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #174b32;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 640px) {
+    .tableSelection {
+        gap: 15px;
+    }
+
+    .mapSectionHeading {
+        flex-direction: column;
+    }
+
+    .mapBadge {
+        align-self: flex-start;
+    }
+
+    .mapSummary {
+        gap: 7px;
+    }
+
+    .mapSummary>div {
+        padding: 11px 10px;
+    }
+
+    .mapSummaryLabel {
+        font-size: 10px;
+    }
+
+    .mapSummary strong {
+        font-size: 18px;
+    }
+
+    .mapViewport {
+        padding: 8px;
+    }
+
+    .mapHeader {
+        padding: 14px;
+    }
+
+    .mapLegend {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .mapFooter {
+        padding: 0 14px 14px;
+    }
+
+    .areaTabs {
+        gap: 6px;
+    }
+
+    .areaTab {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+}

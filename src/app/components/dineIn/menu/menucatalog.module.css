@@ -1,0 +1,206 @@
+.catalog {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.searchBox {
+    min-height: 48px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.searchBox>span {
+    color: var(--text-secondary);
+    font-size: 19px;
+}
+
+.searchBox input {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 12px;
+}
+
+.searchBox input::placeholder {
+    color: var(--muted);
+}
+
+.searchBox button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.categoryScroller {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.categoryScroller::-webkit-scrollbar {
+    display: none;
+}
+
+.categoryButton,
+.categoryActive {
+    flex-shrink: 0;
+    padding: 9px 15px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.categoryButton {
+    background: var(--surface);
+    color: var(--text-secondary);
+}
+
+.categoryButton:hover {
+    background: var(--surface-container);
+}
+
+.categoryActive {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+.menuSection {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.sectionHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.sectionHeading h2 {
+    margin: 0;
+    color: var(--primary);
+    font-family: "Noto Serif", serif;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.sectionHeading>span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.menuList {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.emptyState {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 14px;
+    background: var(--surface);
+    text-align: center;
+}
+
+.emptyState>span {
+    color: #9AA397;
+    font-size: 34px;
+}
+
+.emptyState strong {
+    color: var(--text);
+    font-size: 12px;
+}
+
+.emptyState p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.extraSection {
+    margin-top: 5px;
+}
+
+.wifiCard {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+}
+
+.wifiInfo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wifiIcon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgb(188 238 207 / 30%);
+    color: var(--primary);
+}
+
+.wifiInfo>div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.wifiInfo>div:last-child span {
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .1em;
+}
+
+.wifiInfo strong {
+    color: var(--text);
+    font-size: 11px;
+}
+
+.wifiPassword {
+    width: 100%;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px dashed #CBD9CD;
+    border-radius: 9px;
+    background: #F7FAF6;
+    color: var(--primary);
+    font: inherit;
+    font-size: 10px;
+    cursor: pointer;
+}

@@ -72,7 +72,7 @@ export default function AuthGuard({ children, allowedRoles = [] }) {
         };
     }, [router, rolesKey]);
 
-    if (checking || !authorized) {
+    if (checking) {
         return (
             <div
                 style={{
@@ -126,6 +126,10 @@ export default function AuthGuard({ children, allowedRoles = [] }) {
                 </button>
             </div>
         );
+    }
+
+    if (!authorized) {
+        return null;
     }
 
     return children;

@@ -1,0 +1,92 @@
+.cartFloating {
+    position: fixed;
+    z-index: 30;
+    right: 16px;
+    bottom: 85px;
+    left: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-radius: 14px;
+    background: var(--primary);
+    box-shadow: 0 8px 25px rgb(0 0 0 / 16%);
+}
+
+.cartSummary {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+}
+
+.cartIcon {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 13%);
+}
+
+.cartIcon>span:first-child {
+    font-size: 19px;
+}
+
+.cartIcon>span:last-child {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    background: #d7a95c;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.cartSummary>div:last-child {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.cartSummary small {
+    color: rgb(255 255 255 / 70%);
+    font-size: 9px;
+}
+
+.cartSummary strong {
+    color: white;
+    font-size: 12px;
+}
+
+.cartFloating>button {
+    flex-shrink: 0;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: 0;
+    border-radius: 9px;
+    background: white;
+    color: var(--primary);
+    font: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.cartFloating>button span {
+    font-size: 16px;
+}

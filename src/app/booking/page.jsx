@@ -8,14 +8,13 @@ import styles from "./booking.module.css";
 
 import {
     getAvailableTables,
+    getTables,
     createBooking,
 } from "../services/booking";
 
 import {
     getList,
     createDateOptions,
-    getTableGroup,
-    getGroupKey,
 } from "../lib/booking";
 
 import BookingHeader from "../components/BookingHeader";
@@ -85,8 +84,9 @@ export default function BookingPage() {
         setSelectedDate(options[0]?.value ?? "");
     }, []);
 
+
     // ==========================================
-    // LOAD AVAILABLE TABLES
+    // LOAD AVAILABLE TABLES + FLOOR PLAN
     // ==========================================
 
     useEffect(() => {
@@ -100,18 +100,118 @@ export default function BookingPage() {
             setSelectedTableIds([]);
 
             try {
-                const response = await getAvailableTables(selectedDate);
+                // Ambil status ketersediaan dan data denah
+                // secara bersamaan.
+                const [availabilityResponse, layoutResponse] =
+                    await Promise.all([
+                        getAvailableTables(selectedDate),
+                        getTables(),
+                    ]);
 
                 if (!active) return;
 
-                setTables(getList(response));
+                const availabilityTables = getList(availabilityResponse);
+                const layoutTables = getList(layoutResponse);
+
+                // Index data denah berdasarkan ID meja.
+                const layoutMap = new Map(
+                    layoutTables.map((table) => [
+                        Number(table.id),
+                        table,
+                    ])
+                );
+
+                // Gabungkan data status dan koordinat.
+
+                const mergedTables = availabilityTables.map((table) => {
+                    const layout = layoutMap.get(Number(table.id));
+
+                    if (!layout) {
+                        console.warn(
+                            `Data denah meja ${table.table_code} tidak ditemukan.`
+                        );
+                    }
+
+                    return {
+                        // Data layout sebagai dasar
+                        ...(layout ?? {}),
+
+                        // Data availability sebagai sumber status
+                        ...table,
+
+                        // Normalisasi koordinat X
+                        position_x:
+                            table.position?.x ??
+                            table.position?.x ??
+                            layout?.position_x ??
+                            layout?.position?.x,
+
+                        // Normalisasi koordinat Y
+                        position_y:
+                            table.position?.y ??
+                            table.position?.y ??
+                            layout?.position_y ??
+                            layout?.position?.y,
+
+                        // Normalisasi rotasi
+                        rotation:
+                            table.position?.rotation ??
+                            table.position?.rotation ??
+                            layout?.rotation ??
+                            layout?.position?.rotation ??
+                            0,
+
+                        // Informasi area
+                        area_id:
+                            table.area_id ??
+                            layout?.area_id,
+
+                        area_name:
+                            table.area_name ??
+                            table.area?.name ??
+                            layout?.area_name ??
+                            layout?.area?.name,
+
+                        // Nomor lantai
+                        floor_number:
+                            table.floor_number ??
+                            table.area?.floor_number ??
+                            layout?.floor_number ??
+                            layout?.area?.floor_number,
+
+                        // Pertahankan objek area dari layout
+                        area:
+                            table.area ??
+                            layout?.area,
+                    };
+                });
+
+
+                console.log("NAICHI FLOOR PLAN:", {
+                    availabilityCount: availabilityTables.length,
+                    layoutCount: layoutTables.length,
+                    mergedCount: mergedTables.length,
+                    missingLayout: mergedTables.filter(
+                        (table) =>
+                            table.position_x == null ||
+                            table.position_y == null
+                    ).map((table) => table.table_code),
+                });
+
+                setTables(mergedTables);
+
             } catch (err) {
                 if (!active) return;
 
+                console.error("Gagal memuat denah meja:", err);
+
                 setTables([]);
+
                 setError(
-                    err.message || "Gagal memuat ketersediaan meja."
+                    err.message ||
+                    "Gagal memuat ketersediaan dan denah meja."
                 );
+
             } finally {
                 if (active) {
                     setLoading(false);
@@ -126,37 +226,73 @@ export default function BookingPage() {
         };
     }, [selectedDate, reloadKey]);
 
+
     // ==========================================
     // GROUP TABLES
     // ==========================================
 
     const groups = useMemo(() => {
-        const grouped = new Map();
+    const grouped = new Map();
 
-        tables.forEach((table) => {
-            const key = getGroupKey(table);
+    tables.forEach((table) => {
+        const area = table.area ?? {};
 
-            if (!grouped.has(key)) {
-                grouped.set(key, {
-                    id: key,
-                    name: getTableGroup(table),
-                    areaName:
-                        table.area_name ??
-                        table.area?.name ??
-                        "Area Naichi",
-                    floorNumber:
-                        table.floor_number ??
-                        table.area?.floor_number ??
-                        null,
-                    tables: [],
-                });
+        const areaName =
+            table.area_name ??
+            area.name ??
+            "";
+
+        // Ambil nomor lantai dari response API.
+        let floorNumber =
+            table.floor_number ??
+            area.floor_number ??
+            null;
+
+        // Fallback jika nomor lantai tidak tersedia,
+        // tetapi nama area mengandung "lantai 1", "lantai 2", dst.
+        if (floorNumber == null) {
+            const match = String(areaName).match(
+                /lantai\s*(\d+)/i
+            );
+
+            if (match) {
+                floorNumber = Number(match[1]);
             }
+        }
 
-            grouped.get(key).tables.push(table);
-        });
+        const normalizedFloor = Number(floorNumber);
 
-        return Array.from(grouped.values());
-    }, [tables]);
+        const hasFloor =
+            Number.isFinite(normalizedFloor) &&
+            normalizedFloor > 0;
+
+        const key = hasFloor
+            ? `floor-${normalizedFloor}`
+            : `area-${table.area_id ?? "unknown"}`;
+
+        if (!grouped.has(key)) {
+            grouped.set(key, {
+                id: key,
+                name: hasFloor
+                    ? `Lantai ${normalizedFloor}`
+                    : areaName || "Area lainnya",
+                floorNumber: hasFloor
+                    ? normalizedFloor
+                    : null,
+                tables: [],
+            });
+        }
+
+        grouped.get(key).tables.push(table);
+    });
+
+    return Array.from(grouped.values()).sort((a, b) => {
+        if (a.floorNumber == null) return 1;
+        if (b.floorNumber == null) return -1;
+
+        return a.floorNumber - b.floorNumber;
+    });
+}, [tables]);
 
     // ==========================================
     // SELECT DEFAULT GROUP

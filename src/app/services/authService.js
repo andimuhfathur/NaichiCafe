@@ -150,8 +150,8 @@ export async function logoutUser() {
 
 export function getRoleRedirect(role) {
     const redirects = {
-        admin: "/admin/dashboard",
-        cashier: "/cashier/dashboard",
+        admin: "/admin",
+        cashier: "/cashier",
         kitchen: "/kitchen/food",
     };
 

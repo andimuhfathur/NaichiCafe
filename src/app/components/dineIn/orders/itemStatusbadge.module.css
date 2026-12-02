@@ -1,0 +1,45 @@
+.itemStatus {
+    width: fit-content;
+    max-width: 100%;
+    padding: 6px 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 30px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.itemStatus>span {
+    font-size: 14px;
+}
+
+.statusReceived {
+    background: #f1f2ee;
+    color: #69736b;
+}
+
+.statusPreparing {
+    background: #fff2dc;
+    color: #9a681c;
+}
+
+.statusReady {
+    background: #e6f0fa;
+    color: #356b9d;
+}
+
+.statusServed {
+    background: #e7f3e8;
+    color: #287044;
+}
+
+.statusCancelled {
+    background: #fcebea;
+    color: #a83e35;
+}
+
+.statusUnknown {
+    background: #f1f2ee;
+    color: #69736b;
+}

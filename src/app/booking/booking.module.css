@@ -18,6 +18,10 @@
     font-family: "Plus Jakarta Sans", sans-serif;
 }
 
+/* =========================================================
+   HEADER
+========================================================= */
+
 .header {
     position: fixed;
     z-index: 50;
@@ -38,7 +42,6 @@
 .headerActions {
     display: flex;
     align-items: center;
-    
 }
 
 .brandLogo {
@@ -92,6 +95,10 @@
     color: white;
 }
 
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
 .content {
     display: flex;
     width: 100%;
@@ -100,6 +107,10 @@
     gap: 20px;
     margin: 0 auto;
 }
+
+/* =========================================================
+   STEPPER
+========================================================= */
 
 .stepper {
     position: relative;
@@ -156,6 +167,10 @@
     color: var(--primary);
     font-weight: 800;
 }
+
+/* =========================================================
+   SCHEDULE SECTION
+========================================================= */
 
 .scheduleSection,
 .groupSection {
@@ -216,7 +231,7 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    padding: 10px 10px;
+    padding: 10px;
     border: 0;
     border-radius: 12px;
     background: var(--surface-container);
@@ -246,6 +261,10 @@
 .dateChipActive span {
     color: rgba(255, 255, 255, 0.8);
 }
+
+/* =========================================================
+   SCHEDULE CARD
+========================================================= */
 
 .scheduleCard {
     display: flex;
@@ -347,6 +366,10 @@
     box-shadow: 0 2px 6px rgba(20, 66, 45, 0.12);
 }
 
+/* =========================================================
+   TABLE GROUP
+========================================================= */
+
 .groupHeading h2 {
     color: var(--primary);
     font-family: "Noto Serif", serif;
@@ -401,6 +424,10 @@
     background: var(--primary);
     color: white;
 }
+
+/* =========================================================
+   TABLE LIST
+========================================================= */
 
 .tableGroupCard {
     display: flex;
@@ -588,6 +615,10 @@
     font-weight: 700;
 }
 
+/* =========================================================
+   MESSAGE AND ERROR
+========================================================= */
+
 .messageState,
 .errorState {
     padding: 22px 16px;
@@ -618,7 +649,10 @@
     cursor: pointer;
 }
 
-/* Sticky summary */
+/* =========================================================
+   STICKY SUMMARY
+========================================================= */
+
 .stickySummary {
     position: fixed;
     z-index: 40;
@@ -761,66 +795,14 @@
     cursor: not-allowed;
 }
 
-.preorderButton span {
-    font-size: 17px;
-}
-
+.preorderButton span,
 .reservationButton span {
     font-size: 16px;
 }
 
-@media (min-width: 600px) {
-    .page {
-        padding-bottom: 300px;
-    }
-
-    .header {
-        padding-right: max(16px, calc((100% - 600px) / 2));
-        padding-left: max(16px, calc((100% - 600px) / 2));
-    }
-
-    .content {
-        padding-top: 8px;
-    }
-
-    .stickySummary {
-        padding-bottom: 18px;
-    }
-
-    .summaryInner {
-        max-width: 480px;
-    }
-}
-
-@media (max-width: 380px) {
-    .stepItem {
-        font-size: 8px;
-    }
-
-    .dateChip {
-        min-width: 60px;
-        padding-right: 7px;
-        padding-left: 7px;
-    }
-
-    .tableCard {
-        padding: 9px;
-    }
-
-    .tableInfo {
-        gap: 8px;
-    }
-
-    .tableCode {
-        width: 36px;
-        height: 36px;
-    }
-
-    .selectButton {
-        min-width: 55px;
-        padding: 7px 8px;
-    }
-}
+/* =========================================================
+   FORM
+========================================================= */
 
 .formField {
     display: flex;
@@ -830,9 +812,9 @@
 }
 
 .formField label {
+    color: #14422d;
     font-size: 14px;
     font-weight: 600;
-    color: #14422d;
 }
 
 .formField input,
@@ -873,12 +855,958 @@
 
 .errorIcon {
     display: flex;
+    width: 20px;
+    height: 20px;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
     border-radius: 50%;
     background: #fee2e2;
     font-weight: 700;
+}
+
+/* =========================================================
+   2D FLOOR MAP - GENERAL
+========================================================= */
+
+.tableSelection {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.mapSectionHeading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.mapSectionHeading h2 {
+    margin: 5px 0 6px;
+    color: var(--primary);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.mapSectionHeading p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mapEyebrow {
+    color: #9a7953;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.floorSubtitle {
+    margin: 5px 0 0;
+    color: var(--secondary);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.mapBadge {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 10px;
+    border: 1px solid #d9e4da;
+    border-radius: 20px;
+    background: #edf4ed;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.mapBadge span {
+    font-size: 15px;
+}
+
+/* =========================================================
+   FLOOR NAVIGATION
+========================================================= */
+
+.floorTabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.floorTab {
+    display: inline-flex;
+    min-width: 58px;
+    min-height: 54px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 15px;
+    border: 1px solid #e5e8e3;
+    border-radius: 10px;
+    background: white;
+    color: #5d665f;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.floorTab:hover {
+    border-color: #9ab6a1;
+    background: #f8fbf8;
+}
+
+.floorTab>span:first-child {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--surface-container);
+    font-size: 20px;
+}
+
+.floorTab svg {
+    flex-shrink: 0;
+}
+
+.floorTabInfo {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    color: #8a938b;
+    font-size: 11px;
+}
+
+.floorTabInfo strong {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.floorTabInfo small {
+    color: var(--secondary);
+    font-size: 9px;
+}
+
+.floorTabActive {
+    border-color: var(--primary);
+    background: #edf5ef;
+    color: #17452e;
+    box-shadow: 0 2px 8px rgba(20, 66, 45, 0.07);
+}
+
+.floorTabActive>span:first-child {
+    background: var(--primary);
+    color: white;
+}
+
+.floorTabActive .floorTabInfo strong {
+    color: var(--primary);
+}
+
+.floorSelectedCount {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* =========================================================
+   AREA NAVIGATION
+========================================================= */
+
+.areaTabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.areaTab {
+    padding: 8px 13px;
+    border: 1px solid #e5e8e3;
+    border-radius: 30px;
+    background: #fff;
+    color: #69736b;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.areaTab:hover {
+    border-color: #9ab6a1;
+}
+
+.areaTabActive {
+    border-color: #245b3c;
+    background: #245b3c;
+    color: #fff;
+}
+
+/* =========================================================
+   MAP SUMMARY
+========================================================= */
+
+.mapSummary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mapSummary>div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 13px 15px;
+    border: 1px solid #e9ece8;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.mapSummaryLabel {
+    color: #788078;
+    font-size: 12px;
+}
+
+.mapSummary strong {
+    color: #245b3c;
+    font-size: 18px;
+}
+
+/* =========================================================
+   MAP CARD
+========================================================= */
+
+.mapCard {
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid #e7ebe6;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 22px rgba(27, 54, 36, 0.045);
+}
+
+.mapHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 18px 20px;
+    border-bottom: 1px solid #edf0ec;
+}
+
+.mapHeader h3 {
+    margin: 0 0 4px;
+    color: var(--primary);
+    font-family: "Noto Serif", serif;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.mapHeader p {
+    margin: 0;
+    color: #899189;
+    font-size: 12px;
+}
+
+.mapFloorIcon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 50%;
+    background: #edf3ed;
+    color: var(--primary);
+}
+
+.mapFloorIcon span {
+    font-size: 19px;
+}
+
+/* =========================================================
+   SVG VIEWPORT
+========================================================= */
+
+.mapViewport {
+    width: 100%;
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid #e8e2d8;
+    border-radius: 12px;
+    background: #f4f1e9;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #c0c9c1 transparent;
+}
+
+.floorMap {
+    display: block;
+    width: 100%;
+    min-width: 600px;
+    height: auto;
+    border-radius: 10px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* =========================================================
+   ARCHITECTURAL FLOOR PLAN
+========================================================= */
+
+.planBackground {
+    fill: #f4f1e9;
+}
+
+.mapGridLine {
+    stroke: #e8e5dc;
+    stroke-width: 0.7;
+}
+
+.planArchitecture {
+    pointer-events: none;
+}
+
+.planIndoorFloor {
+    fill: #fffefa;
+    stroke: none;
+}
+
+.planOuterWall {
+    fill: none;
+    stroke: #665f53;
+    stroke-width: 8;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+}
+
+.planInnerWall {
+    fill: none;
+    stroke: #938a7c;
+    stroke-width: 5;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+}
+
+.planDoorOpening {
+    fill: none;
+    stroke: #f7f2e9;
+    stroke-width: 7;
+    stroke-linecap: butt;
+}
+
+.planDoorArc {
+    fill: none;
+    stroke: #9b866b;
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+}
+
+.planServiceRoom {
+    fill: #eee8dc;
+    stroke: #938a7c;
+    stroke-width: 2;
+}
+
+.planRoomLabel {
+    fill: #665746;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-anchor: middle;
+    letter-spacing: 0.7px;
+}
+
+.planZoneLabel {
+    fill: #8c7a62;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-anchor: middle;
+    letter-spacing: 1px;
+}
+
+.planSmallLabel {
+    fill: #786b59;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    text-anchor: middle;
+    letter-spacing: 0.8px;
+}
+
+.planEntranceLabel {
+    fill: #786b59;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-anchor: middle;
+    letter-spacing: 1px;
+}
+
+/* =========================================================
+   OUTDOOR ARCHITECTURE
+========================================================= */
+
+.planOutdoorFloor {
+    fill: #edf1e5;
+    stroke: none;
+}
+
+.planOutdoorBoundary {
+    fill: none;
+    stroke: #829477;
+    stroke-width: 4;
+    stroke-dasharray: 10 5;
+}
+
+.planGazeboZone {
+    fill: #e4ddc9;
+    stroke: #a99b7c;
+    stroke-width: 2;
+}
+
+.planGazeboDetail {
+    fill: none;
+    stroke: #c0b398;
+    stroke-width: 1.5;
+}
+
+.planWalkway {
+    fill: none;
+    stroke: #d2c6ac;
+    stroke-width: 28;
+    stroke-linecap: square;
+}
+
+.planOutdoorEdge {
+    fill: none;
+    stroke: #829477;
+    stroke-width: 2;
+}
+
+/* =========================================================
+   VIP ARCHITECTURE
+========================================================= */
+
+.planVipZone {
+    fill: #e9dfce;
+    stroke: #927c5e;
+    stroke-width: 2;
+}
+
+.planVipWall {
+    fill: none;
+    stroke: #665746;
+    stroke-width: 5;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+}
+
+/* =========================================================
+   FLOOR 2 ARCHITECTURE
+========================================================= */
+
+.planStage {
+    fill: #8c7255;
+    stroke: #65503b;
+    stroke-width: 2;
+}
+
+.planStageDetail {
+    fill: none;
+    stroke: #d6c3a5;
+    stroke-width: 2;
+}
+
+.planStageLabel {
+    fill: #fffaf1;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-anchor: middle;
+    letter-spacing: 1px;
+}
+
+.planLesehanZone {
+    fill: #e8ddc9;
+    stroke: #ad9878;
+    stroke-width: 1.5;
+    stroke-dasharray: 5 3;
+}
+
+.planTableZone {
+    fill: #e8e0d3;
+    fill-opacity: 0.55;
+    stroke: #b6a58e;
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+}
+
+/* =========================================================
+   STAIR ARCHITECTURE
+========================================================= */
+
+.planStairZone {
+    fill: #e7dfd2;
+    stroke: #9b866b;
+    stroke-width: 1.5;
+}
+
+.planStairSteps {
+    fill: none;
+    stroke: #9b866b;
+    stroke-width: 1.5;
+}
+
+/* =========================================================
+   TABLE MARKERS
+========================================================= */
+
+.mapTable {
+    cursor: pointer;
+    outline: none;
+    transition: opacity 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mapTableShape {
+    fill: #e5eee2;
+    stroke: #66896a;
+    stroke-width: 2;
+    transition:
+        fill 0.18s ease,
+        stroke 0.18s ease,
+        filter 0.18s ease;
+}
+
+.tableHitArea {
+    fill: transparent;
+    stroke: none;
+    pointer-events: all;
+}
+
+.planTableInner {
+    fill: rgba(255, 255, 255, 0.12);
+    stroke: rgba(255, 255, 255, 0.35);
+    stroke-width: 1;
+    pointer-events: none;
+}
+
+.planChair {
+    fill: #a58a68;
+    stroke: #806747;
+    stroke-width: 1.2;
+}
+
+.mapTableCode {
+    fill: #244c32;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    pointer-events: none;
+}
+
+.mapTableCapacity {
+    fill: #667c68;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 8px;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.mapTable:hover .mapTableShape,
+.mapTable:focus-visible .mapTableShape {
+    fill: #d0e2ce;
+    stroke: #245b3c;
+    stroke-width: 3;
+    filter: drop-shadow(0 2px 3px rgba(20, 66, 45, 0.15));
+}
+
+/* Selected table */
+
+.mapTableSelected .mapTableShape {
+    fill: #245b3c;
+    stroke: #153c28;
+    stroke-width: 2.5;
+}
+
+.mapTableSelected .planTableInner {
+    stroke: rgba(255, 255, 255, 0.35);
+}
+
+.mapTableSelected .mapTableCode,
+.mapTableSelected .mapTableCapacity {
+    fill: #fff;
+}
+
+/* Disabled table */
+
+.mapTableDisabled {
+    cursor: not-allowed;
+    opacity: 0.62;
+}
+
+.mapTableDisabled .mapTableShape {
+    fill: #deded9;
+    stroke: #aaa9a1;
+}
+
+.mapTableDisabled .planTableInner {
+    stroke: rgba(100, 100, 100, 0.18);
+}
+
+.mapTableDisabled .mapTableCode {
+    fill: #686a63;
+}
+
+.mapTableDisabled .mapTableCapacity {
+    fill: #85857e;
+}
+
+.mapTableDisabled:hover .mapTableShape {
+    fill: #deded9;
+    stroke: #aaa9a1;
+    stroke-width: 2;
+}
+
+/* Selected check */
+
+.mapSelectedCheck,
+.mapSelectedCheckCircle {
+    fill: #fff;
+    stroke: #245b3c;
+    stroke-width: 1.5;
+}
+
+.mapCheckIcon {
+    fill: none;
+    stroke: #245b3c;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================================================
+   GAZEBO G1-G4
+========================================================= */
+
+.planGazeboBase {
+    fill: #e8d3ae;
+    stroke: #98764d;
+    stroke-width: 1.8;
+}
+
+.planGazeboPost {
+    fill: none;
+    stroke: #80613e;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.planGazeboRoof {
+    fill: #9a7049;
+    stroke: #704c30;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+}
+
+.planGazeboRoofDetail {
+    fill: none;
+    stroke: #c49b6a;
+    stroke-width: 1.5;
+}
+
+/* =========================================================
+   S1 TRIANGLE
+========================================================= */
+
+.planS1Triangle {
+    fill: #d8c9ad;
+    fill-opacity: 0.65;
+    stroke: #927c5e;
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+/* =========================================================
+   MAP LEGEND
+========================================================= */
+
+.mapLegend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 15px 20px;
+    border-top: 1px solid #edf0ec;
+}
+
+.mapLegend>div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #69736b;
+    font-size: 11px;
+}
+
+.mapLegend>div>span {
+    display: block;
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border-radius: 4px;
+}
+
+.legendAvailable {
+    border: 1px solid #79a383;
+    background: #e5f0e6;
+}
+
+.legendSelected {
+    border: 1px solid #17452e;
+    background: #245b3c;
+}
+
+.legendDisabled {
+    border: 1px solid #b9bdb9;
+    background: #e8e9e7;
+}
+
+/* =========================================================
+   MAP FOOTER AND STATES
+========================================================= */
+
+.mapFooter {
+    padding: 0 20px 16px;
+}
+
+.mapFooter p {
+    margin: 0;
+    color: #929992;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.mapFooter span {
+    color: var(--primary);
+    font-size: 16px;
+}
+
+.coordinateWarning {
+    padding: 11px 13px;
+    border: 1px solid #ead6ad;
+    border-radius: 9px;
+    background: #fff7e7;
+    color: #80551e;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.coordinateWarning strong {
+    font-weight: 800;
+}
+
+.mapLoading,
+.mapError,
+.mapEmpty {
+    display: flex;
+    min-height: 180px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    border: 1px solid #e7ebe6;
+    border-radius: 14px;
+    background: #fff;
+    color: #788078;
+    text-align: center;
+}
+
+.mapLoading p,
+.mapError p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.mapLoadingSpinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid #e4ece5;
+    border-top-color: #245b3c;
+    border-radius: 50%;
+    animation: mapSpin 0.8s linear infinite;
+}
+
+.mapRetryButton {
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #245b3c;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@keyframes mapSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (min-width: 600px) {
+    .page {
+        padding-bottom: 300px;
+    }
+
+    .header {
+        padding-right: max(16px, calc((100% - 600px) / 2));
+        padding-left: max(16px, calc((100% - 600px) / 2));
+    }
+
+    .content {
+        padding-top: 8px;
+    }
+
+    .stickySummary {
+        padding-bottom: 18px;
+    }
+
+    .summaryInner {
+        max-width: 480px;
+    }
+}
+
+@media (max-width: 640px) {
+    .mapSectionHeading h2 {
+        font-size: 20px;
+    }
+
+    .mapSectionHeading p {
+        max-width: 250px;
+    }
+
+    .mapSummary {
+        gap: 7px;
+    }
+
+    .mapSummary>div {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .mapSummaryLabel {
+        font-size: 10px;
+    }
+
+    .mapSummary strong {
+        font-size: 16px;
+    }
+
+    .mapHeader {
+        padding: 14px;
+    }
+
+    .mapViewport {
+        padding: 8px;
+    }
+
+    .mapLegend {
+        gap: 12px;
+        padding: 13px;
+    }
+
+    .mapFooter {
+        padding: 0 13px 13px;
+    }
+
+    .floorMap {
+        min-width: 600px;
+    }
+}
+
+@media (max-width: 380px) {
+    .stepItem {
+        font-size: 8px;
+    }
+
+    .dateChip {
+        min-width: 60px;
+        padding-right: 7px;
+        padding-left: 7px;
+    }
+
+    .tableCard {
+        padding: 9px;
+    }
+
+    .tableInfo {
+        gap: 8px;
+    }
+
+    .tableCode {
+        width: 36px;
+        height: 36px;
+    }
+
+    .selectButton {
+        min-width: 55px;
+        padding: 7px 8px;
+    }
+
+    .floorTab {
+        gap: 7px;
+        padding: 9px;
+    }
+
+    .floorTab>span:first-child {
+        width: 30px;
+        height: 30px;
+        font-size: 17px;
+    }
+
+    .floorTabInfo strong {
+        font-size: 11px;
+    }
+
+    .mapCard {
+        border-radius: 14px;
+    }
+
+    .mapViewport {
+        padding: 7px;
+    }
+
+    .mapLegend {
+        gap: 9px;
+    }
+
+    .mapLegend>div {
+        font-size: 8px;
+    }
 }

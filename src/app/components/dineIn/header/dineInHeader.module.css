@@ -1,0 +1,59 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    width: 100%;
+    min-height: 65px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-bottom: 1px solid #eeeae3;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.brandName {
+    color: var(--primary);
+    font-family: "Noto Serif", serif;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.tableCaption {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.onlineDot {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #5c9b68;
+}
+
+.headerAction {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e9e7df;
+    border-radius: 50%;
+    background: white;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.headerAction span {
+    font-size: 20px;
+}

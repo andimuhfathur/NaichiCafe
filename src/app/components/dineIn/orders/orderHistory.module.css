@@ -1,0 +1,87 @@
+.orderPage {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sectionHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.sectionHeading h2 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.sectionHeading>span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.orderRefreshInfo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.orderRefreshInfo span {
+    flex-shrink: 0;
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.orderList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.emptyOrders {
+    min-height: 210px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 15px;
+    background: white;
+    text-align: center;
+}
+
+.emptyOrders>span {
+    color: #8c9b8e;
+    font-size: 38px;
+}
+
+.emptyOrders>strong {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.emptyOrders>p {
+    max-width: 260px;
+    margin: 0 0 7px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.primaryButton {
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 30px;
+    background: var(--primary);
+    color: white;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}

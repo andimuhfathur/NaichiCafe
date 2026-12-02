@@ -1,0 +1,82 @@
+.welcomeCard {
+    padding: 20px;
+    border-radius: 17px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 4px 20px -2px rgb(44 34 30 / 6%);
+}
+
+.welcomeTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.activeBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 30px;
+    background: rgb(188 238 207 / 40%);
+    color: var(--primary);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.onlineDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #3A8B58;
+}
+
+.areaText {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.welcomeLabel {
+    margin: 25px 0 8px;
+    color: var(--text-secondary);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.welcomeTitleRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.welcomeTitleRow h1 {
+    margin: 0;
+    color: var(--primary);
+    font-family: "Noto Serif", serif;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.tableBadge {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 30px;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.welcomeDescription {
+    max-width: 340px;
+    margin: 12px 0 0;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.7;
+}
