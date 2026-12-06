@@ -13,6 +13,7 @@ import SettingsSection from "../components/admin/SettingsSection";
 import CashAdvancesSection from "../components/admin/cash-advances/CashAdvancesSection";
 import { getAuthSession, clearAuthSession } from "../services/authService";
 import styles from "./admin.module.css";
+import AiOperationsPanel from "../components/ai/AiOperationsPanel";
 
 function AdminContent() {
     const router = useRouter();
@@ -31,6 +32,7 @@ function AdminContent() {
 
     const pages = {
         overview: <AdminOverview user={currentUser} onNavigate={setActive} />,
+        ai: <AiOperationsPanel role="admin" />,
         staff: <StaffSection />,
         areas: <AreasSection />,
         tables: <TablesSection />,

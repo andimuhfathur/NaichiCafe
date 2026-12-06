@@ -1,4 +1,3 @@
-
 import { apiRequest } from "./api";
 
 export async function getPaymentStatus(paymentCode) {
@@ -7,8 +6,9 @@ export async function getPaymentStatus(paymentCode) {
     );
 }
 
-export async function createSnapPayment(paymentId) {
-    return apiRequest(`/api/payments/${paymentId}/snap`, {
+export async function createCoreQrisPayment(paymentId) {
+    return apiRequest(`/api/payments/${paymentId}/qris`, {
         method: "POST",
+        body: JSON.stringify({}),
     });
 }

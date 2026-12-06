@@ -2,6 +2,7 @@
 
 const NAV_ITEMS = [
     { id: "overview", label: "Dashboard", icon: "▦", group: "Operasional" },
+    { id: "ai", label: "AI Operasional", icon: "✧", group: "Operasional" },
     { id: "staff", label: "Manajemen Staf", icon: "♙", group: "Operasional" },
     { id: "cash-advances", label: "Manajemen Kasbon", icon: "▤", group: "Operasional" },
 

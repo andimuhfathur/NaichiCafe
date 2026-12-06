@@ -4,7 +4,7 @@
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
-    createSnapPayment,
+    createCoreQrisPayment,
     getPaymentStatus,
 } from "../../services/payment";
 import styles from "./payment.module.css";
@@ -27,6 +27,7 @@ function formatDate(value) {
     return new Intl.DateTimeFormat("id-ID", {
         dateStyle: "long",
         timeStyle: "short",
+        timeZone: "Asia/Makassar",
     }).format(date);
 }
 
@@ -43,6 +44,54 @@ function formatCountdown(seconds) {
     return `${String(minutes).padStart(2, "0")}:${String(
         remainingSeconds
     ).padStart(2, "0")}`;
+}
+
+// API status memakai bentuk { data: { payment, booking } }.
+// Endpoint create QRIS masih mengembalikan { data: payment }.
+function unwrapApiData(payload) {
+    let value = payload;
+    while (value && value.data !== undefined) value = value.data;
+    return value;
+}
+
+function normalizePaymentPayload(payload) {
+    const data = unwrapApiData(payload) || {};
+
+    // Bentuk kanonis dari GET /status.
+    if (data.payment) {
+        return {
+            payment: data.payment,
+            booking: data.booking || {
+                booking_code: null,
+                customer: {},
+                reservation: {},
+                tables: [],
+            },
+            settlement: data.settlement || null,
+        };
+    }
+
+    // Kompatibilitas jika endpoint lama masih mengirim payment secara flat.
+    return {
+        payment: data,
+        booking: data.booking || {
+            booking_code: null,
+            customer: {},
+            reservation: {},
+            tables: [],
+        },
+        settlement: data.settlement || null,
+    };
+}
+
+function getExpiryTimestamp(paymentData) {
+    const paymentExpiry = paymentData?.payment?.payment_expires_at;
+    const bookingExpiry = paymentData?.booking?.reservation?.expires_at;
+    const value = paymentExpiry || bookingExpiry;
+
+    if (!value) return null;
+    const timestamp = new Date(value).getTime();
+    return Number.isFinite(timestamp) ? timestamp : null;
 }
 
 function PaymentLoading() {
@@ -84,23 +133,10 @@ function PaymentContent() {
 
         try {
             const response = await getPaymentStatus(paymentCode);
-            const data = response.data;
+            const data = normalizePaymentPayload(response);
 
             setPaymentData(data);
             setError("");
-
-            const expiresAt = data.booking?.reservation?.expires_at;
-
-            if (expiresAt) {
-                const remaining = Math.max(
-                    0,
-                    Math.floor(
-                        (new Date(expiresAt).getTime() - Date.now()) / 1000
-                    )
-                );
-
-                setRemainingSeconds(remaining);
-            }
 
             if (data.payment?.status === "paid") {
                 router.replace(
@@ -127,28 +163,30 @@ function PaymentContent() {
         return () => window.clearInterval(polling);
     }, [paymentCode, loadPayment]);
 
+    // Sebelum QRIS dibuat, countdown memakai masa hold booking.
+    // Setelah QRIS tersedia, gunakan expiry QRIS yang dikirim Midtrans.
     useEffect(() => {
-        const expiresAt = paymentData?.booking?.reservation?.expires_at;
+        const expiryTimestamp = getExpiryTimestamp(paymentData);
 
-        if (!expiresAt) return;
+        if (expiryTimestamp === null) {
+            setRemainingSeconds(0);
+            return;
+        }
 
         const updateCountdown = () => {
-            const remaining = Math.max(
+            setRemainingSeconds(Math.max(
                 0,
-                Math.floor(
-                    (new Date(expiresAt).getTime() - Date.now()) / 1000
-                )
-            );
-
-            setRemainingSeconds(remaining);
+                Math.floor((expiryTimestamp - Date.now()) / 1000)
+            ));
         };
 
         updateCountdown();
-
         const timer = window.setInterval(updateCountdown, 1000);
-
         return () => window.clearInterval(timer);
-    }, [paymentData]);
+    }, [
+        paymentData?.payment?.payment_expires_at,
+        paymentData?.booking?.reservation?.expires_at,
+    ]);
 
     useEffect(() => {
         if (!toast) return;
@@ -172,15 +210,27 @@ function PaymentContent() {
     async function handlePayment() {
         if (paying || !paymentData) return;
 
-        if (paymentData.payment.status === "paid") {
+        if (paymentData.payment?.status === "paid") {
             router.replace(
                 `/payment-success?payment_code=${encodeURIComponent(paymentCode)}`
             );
             return;
         }
 
-        if (remainingSeconds <= 0) {
-            setError("Batas waktu pembayaran telah berakhir.");
+        const expiryTimestamp = getExpiryTimestamp(paymentData);
+        if (expiryTimestamp === null || expiryTimestamp <= Date.now()) {
+            setRemainingSeconds(0);
+            setError("Masa pembayaran booking telah berakhir atau waktu kedaluwarsa tidak tersedia.");
+            return;
+        }
+
+        if (paymentData.booking?.reservation?.status === "expired") {
+            setError("Reservasi telah kedaluwarsa.");
+            return;
+        }
+
+        if (paymentData.payment?.status === "expired" || paymentData.payment?.status === "failed") {
+            setError("Transaksi pembayaran sudah berakhir. Silakan hubungi kasir untuk bantuan.");
             return;
         }
 
@@ -188,17 +238,24 @@ function PaymentContent() {
         setError("");
 
         try {
-            const paymentId = paymentData.payment.id;
-            const response = await createSnapPayment(paymentId);
-            const redirectUrl = response.data?.redirect_url;
+            const response = await createCoreQrisPayment(paymentData.payment.id);
+            const created = unwrapApiData(response);
 
-            if (!redirectUrl) {
-                throw new Error("URL pembayaran Midtrans tidak ditemukan.");
+            if (!created?.qris_url && !created?.qr_string) {
+                throw new Error("Data QRIS dari backend tidak ditemukan.");
             }
 
-            window.location.assign(redirectUrl);
+            setPaymentData((current) => ({
+                ...current,
+                payment: {
+                    ...current.payment,
+                    ...created,
+                },
+            }));
+            setToast("QRIS berhasil disiapkan.");
         } catch (err) {
-            setError(err.message || "Gagal menyiapkan pembayaran.");
+            setError(err.message || "Gagal menyiapkan pembayaran QRIS.");
+        } finally {
             setPaying(false);
         }
     }
@@ -234,21 +291,22 @@ function PaymentContent() {
     }
 
     const { payment, booking } = paymentData;
-    const reservation = booking.reservation || {};
-    const customer = booking.customer || {};
-    const tables = booking.tables || [];
+    const reservation = booking?.reservation || {};
+    const customer = booking?.customer || {};
+    const tables = booking?.tables || [];
 
-    const isPaid = payment.status === "paid";
+    const isPaid = payment?.status === "paid";
+    const expiryTimestamp = getExpiryTimestamp(paymentData);
+    const hasExpiry = expiryTimestamp !== null;
     const isExpired =
-        remainingSeconds <= 0 ||
+        (hasExpiry && remainingSeconds <= 0) ||
         reservation.status === "expired" ||
-        payment.status === "expired" ||
-        payment.status === "failed";
+        payment?.status === "expired" ||
+        payment?.status === "failed";
 
-    const timerPercentage = Math.min(
-        100,
-        Math.max(0, (remainingSeconds / 600) * 100)
-    );
+    const timerPercentage = hasExpiry
+        ? Math.min(100, Math.max(0, (remainingSeconds / 600) * 100))
+        : 0;
 
     return (
         <main className={styles.page}>
@@ -299,7 +357,7 @@ function PaymentContent() {
                         </div>
 
                         <strong className={isExpired ? styles.expiredTime : ""}>
-                            {formatCountdown(remainingSeconds)}
+                            {hasExpiry ? formatCountdown(remainingSeconds) : "--:--"}
                         </strong>
                     </div>
 
@@ -313,7 +371,9 @@ function PaymentContent() {
                     <p>
                         {isExpired
                             ? "Masa pembayaran telah berakhir."
-                            : "Selesaikan pembayaran sebelum waktu habis."}
+                            : hasExpiry
+                                ? "Selesaikan pembayaran sebelum waktu habis."
+                                : "Menunggu informasi batas waktu dari server."}
                     </p>
                 </section>
 
@@ -397,15 +457,39 @@ function PaymentContent() {
                     </div>
 
                     <div className={styles.qrisPlaceholder}>
-                        <div className={styles.qrisGraphic}>
-                            <span className="material-symbols-outlined">qr_code_2</span>
-                        </div>
+                        {payment.qris_url ? (
+                            <img
+                                src={payment.qris_url}
+                                alt="QRIS pembayaran Naichi Cafe"
+                                style={{
+                                    width: "min(280px, 100%)",
+                                    aspectRatio: "1",
+                                    objectFit: "contain",
+                                    background: "#fff",
+                                    borderRadius: 12,
+                                }}
+                            />
+                        ) : (
+                            <div className={styles.qrisGraphic}>
+                                <span className="material-symbols-outlined">qr_code_2</span>
+                            </div>
+                        )}
 
-                        <h3>QRIS Dinamis</h3>
+                        <h3>{payment.qris_url ? "Pindai QRIS ini" : payment.qr_string ? "Kode QRIS tersedia" : "QRIS Dinamis"}</h3>
                         <p>
-                            Kode QR pembayaran akan dibuat secara otomatis oleh Midtrans
-                            setelah Anda melanjutkan pembayaran.
+                            {payment.qris_url
+                                ? "Pindai QRIS menggunakan aplikasi bank atau e-wallet yang mendukung QRIS."
+                                : payment.qr_string
+                                    ? "Kode QRIS tersedia. Salin kode ini jika aplikasi pembayaran meminta input kode QRIS."
+                                    : "Tekan tombol di bawah untuk membuat QRIS pembayaran melalui Midtrans."}
                         </p>
+                        {payment.qr_string && (
+                            <div style={{ width: "100%", overflowWrap: "anywhere", padding: 12, borderRadius: 8, background: "#f5f2ec", fontSize: 12, textAlign: "left" }}>
+                                <strong>QR String</strong>
+                                <p>{payment.qr_string}</p>
+                                <button type="button" onClick={() => copyText(payment.qr_string, "Kode QRIS berhasil disalin.")}>Salin kode QRIS</button>
+                            </div>
+                        )}
                     </div>
 
                     <div className={styles.paymentHint}>
@@ -433,10 +517,8 @@ function PaymentContent() {
                             "Waktu Pembayaran Berakhir"
                         ) : (
                             <>
-                                Lanjutkan ke Pembayaran
-                                <span className="material-symbols-outlined">
-                                    arrow_forward
-                                </span>
+                                {payment.qris_url || payment.qr_string ? "Muat Ulang QRIS" : "Buat QRIS"}
+                                <span className="material-symbols-outlined">arrow_forward</span>
                             </>
                         )}
                     </button>

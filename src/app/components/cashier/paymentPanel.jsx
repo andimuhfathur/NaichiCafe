@@ -76,22 +76,15 @@ export default function PaymentPanel({
             const payment = response?.data;
 
             if (method === "qris") {
-                if (!payment?.redirect_url) {
+                if (!payment?.qris_url && !payment?.qr_string) {
                     throw new Error(
-                        "Transaksi QRIS dibuat, tetapi redirect URL tidak tersedia."
+                        "Transaksi QRIS dibuat, tetapi data QRIS tidak tersedia."
                     );
                 }
 
-                setQrisUrl(payment.redirect_url);
-
-                window.open(
-                    payment.redirect_url,
-                    "_blank",
-                    "noopener,noreferrer"
-                );
-
+                setQrisUrl(payment.qris_url || "");
                 await onPaymentSuccess(
-                    "Transaksi QRIS disiapkan. Menunggu konfirmasi pembayaran."
+                    "QRIS Core API berhasil disiapkan. Pindai kode untuk menyelesaikan pembayaran."
                 );
             } else {
                 setReference("");
@@ -316,19 +309,10 @@ export default function PaymentPanel({
                     </form>
 
                     {qrisUrl && (
-                        <button
-                            type="button"
-                            className={styles.openQrisButton}
-                            onClick={() =>
-                                window.open(
-                                    qrisUrl,
-                                    "_blank",
-                                    "noopener,noreferrer"
-                                )
-                            }
-                        >
-                            Buka ulang halaman QRIS ↗
-                        </button>
+                        <div className={styles.qrisPreview}>
+                            <p>QRIS Midtrans · Pindai melalui aplikasi bank atau e-wallet</p>
+                            <img src={qrisUrl} alt="QRIS pembayaran settlement Naichi" />
+                        </div>
                     )}
                 </>
             )}

@@ -71,7 +71,7 @@ export async function loginUser(credentials) {
         throw new Error("Respons autentikasi dari server tidak valid.");
     }
 
-    const allowedRoles = ["admin", "cashier", "kitchen"];
+    const allowedRoles = ["admin", "cashier", "kitchen", "stocker"];
 
     if (!allowedRoles.includes(user.role)) {
         throw new Error("Role akun tidak dikenali.");
@@ -153,6 +153,7 @@ export function getRoleRedirect(role) {
         admin: "/admin",
         cashier: "/cashier",
         kitchen: "/kitchen/food",
+        stocker: "/stocker",
     };
 
     return redirects[role] || "/login";

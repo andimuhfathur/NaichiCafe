@@ -2,6 +2,7 @@
 import KitchenSidebar from "./kitchenSidebar";
 import KitchenHeader from "./kitchenHeader";
 import styles from "./kitchenLayout.module.css";
+import AiOperationsPanel from "../ai/AiOperationsPanel";
 
 export default function KitchenLayout({ station, children }) {
     return (
@@ -13,6 +14,7 @@ export default function KitchenLayout({ station, children }) {
 
                 <main className={styles.content}>
                     {children}
+                    <AiOperationsPanel role="kitchen" />
                 </main>
             </div>
         </div>
