@@ -22,10 +22,7 @@ export default function HomePage() {
 
   const navigation = [
     { name: "Beranda", icon: FaStore, href: "/" },
-    { name: "Menu", icon: FaUtensils, href: "/menu" },
     { name: "Meja", icon: FaChair, href: "/booking" },
-    { name: "Pesanan", icon: FaClipboardList, href: "/orders" },
-    { name: "Bantuan", icon: FaQuestionCircle, href: "/help" },
   ];
 
   return (
